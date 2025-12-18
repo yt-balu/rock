@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock or Mine Prediction</title>
+</head>
+<body>
+    <h1>🎯 Rock or Mine Predictor</h1>
+    <form method="POST" action="/predict">
+        {% for i in range(60) %}
+            Feature {{ i+1 }}: <input type="text" name="{{ i }}"><br><br>
+        {% endfor %}
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <h2>{{ prediction_text }}</h2>
+    {% endif %}
+</body>
+</html>
